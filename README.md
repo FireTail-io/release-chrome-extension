@@ -1,6 +1,8 @@
-# release-chrome-extension
+# firetail-deploy-chrome-extension
 
 This is a GitHub Action to publish a Chrome extension to the Chrome Web Store.
+
+> **Note:** This is a fork of [browser-actions/release-chrome-extension](https://github.com/browser-actions/release-chrome-extension).
 
 ## Usage
 
@@ -8,8 +10,7 @@ The minimal usage is as follows:
 
 ```yaml
 steps:
-steps:
-- uses: browser-actions/release-chrome-extension@latest
+- uses: FireTail-io/firetail-deploy-chrome-extension@latest
   with:
     extension-id: "********************************"
     extension-path: "path/to/your/extension.zip"
