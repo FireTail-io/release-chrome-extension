@@ -1,6 +1,6 @@
 import http from "node:http";
 import readline from "node:readline";
-import { google } from "googleapis";
+import { OAuth2Client } from "google-auth-library";
 import open from "open";
 
 const prompt = async (msg) => {
@@ -25,11 +25,7 @@ async function run() {
   const clientId = await prompt("Enter the client id");
   const clientSecret = await prompt("Enter the client secret");
 
-  const oauth2 = new google.auth.OAuth2(
-    clientId,
-    clientSecret,
-    OAUTH_REDIRECT_URI,
-  );
+  const oauth2 = new OAuth2Client(clientId, clientSecret, OAUTH_REDIRECT_URI);
 
   const url = oauth2.generateAuthUrl({
     access_type: "offline",
